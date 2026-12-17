@@ -48,3 +48,7 @@ def create_app(db_url: str | None = None) -> FastAPI:
         return {"status": "ok"}
 
     return app
+
+
+# Module-level instance for `uvicorn app.main:app`
+app = create_app()
