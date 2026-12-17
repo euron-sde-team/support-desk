@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0c1222"/>
+      <stop offset="100%" style="stop-color:#162032"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0ea5e9"/>
+      <stop offset="100%" style="stop-color:#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+
+  <!-- Logo -->
+  <g transform="translate(600, 140)">
+    <rect width="60" height="60" rx="13" fill="url(#accent)"/>
+    <path d="M18 42c0-2 .6-3.8 1.6-5.4L22 32v-6a10 10 0 0 1 20 0v6l2.4 4.6c1 1.6 1.6 3.4 1.6 5.4a2 2 0 0 1-2 2h-7a7 7 0 0 1-14 0h-7a2 2 0 0 1-2-2z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <text x="640" y="260" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="bold" fill="#ffffff">HelpDesk</text>
+  <text x="640" y="310" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#8ba4c0">AI-assisted customer support ticketing</text>
+
+  <!-- Stats bar -->
+  <rect x="200" y="360" width="880" height="1" fill="#2a3a50"/>
+  <text x="340" y="400" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#6b8aaa">40 Tests</text>
+  <text x="520" y="400" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#6b8aaa">FastAPI + SQLAlchemy</text>
+  <text x="700" y="400" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#6b8aaa">React + Vite + Tailwind</text>
+  <text x="920" y="400" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#6b8aaa">AI-powered KB suggestions</text>
+
+  <!-- Progress bar accent -->
+  <rect x="80" y="440" width="1120" height="6" rx="3" fill="#1e2d40"/>
+  <rect x="80" y="440" width="420" height="6" rx="3" fill="#0ea5e9"/>
+  <text x="80" y="480" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#5a7a9a">euron-sde-team</text>
+  <text x="1200" y="480" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#7a9ab0">Built by Euron Code</text>
+</svg>
