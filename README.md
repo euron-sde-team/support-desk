@@ -46,13 +46,16 @@ relevant article with its body as context for the agent's reply.
 
 ## 🖼️ Screenshots
 
-| Dashboard & Tickets | Ticket Detail |
-|---|---|
-| ![Dashboard](docs/assets/screenshots/01-dashboard.png) | ![Detail](docs/assets/screenshots/02-ticket-detail.png) |
-
-| Knowledge Base | New Ticket |
-|---|---|
-| ![KB](docs/assets/screenshots/03-knowledge-base.png) | ![New](docs/assets/screenshots/04-new-ticket.png) |
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/screenshots/01-dashboard.png" alt="Agent dashboard with ticket counts and the ticket queue"><br><sub><b>Dashboard & ticket queue.</b> Agents see live ticket counts by status and priority above a searchable list of open tickets.</sub></td>
+    <td width="50%"><img src="docs/assets/screenshots/02-ticket-detail.png" alt="Ticket detail view with threaded conversation"><br><sub><b>Ticket detail.</b> A ticket's threaded conversation (customer, agent, system messages) with priority/status controls, agent assignment and AI-suggested replies.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screenshots/03-knowledge-base.png" alt="Knowledge base with categories and help-centre articles"><br><sub><b>Knowledge base.</b> Built-in help centre with categories and tagged articles that ground the AI suggestion engine.</sub></td>
+    <td width="50%"><img src="docs/assets/screenshots/04-new-ticket.png" alt="New ticket creation form"><br><sub><b>New ticket.</b> The creation form captures the subject, customer info, priority and tags for a brand-new ticket.</sub></td>
+  </tr>
+</table>
 
 ## ⚡ Quick start
 
