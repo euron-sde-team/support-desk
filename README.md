@@ -8,6 +8,7 @@
   <a href="https://github.com/euron-sde-team/support-desk/stargazers"><img alt="Star this repo" src="https://img.shields.io/github/stars/euron-sde-team/support-desk?style=social&label=Star%20this%20repo"></a>
   <a href="https://github.com/euron-sde-team/support-desk/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/euron-sde-team/support-desk?style=flat&color=0ea5e9"></a>
   <a href="https://github.com/euron-sde-team/support-desk/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat"></a>
+  <a href="https://euron.one/code-agent"><img alt="Built with Euron Code" src="https://img.shields.io/badge/built_with-Euron_Code-6d28d9?style=flat"></a>
 </p>
 
 ---
@@ -103,4 +104,5 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-Built by [Euron Code](https://github.com/euron-sde-team).
+<h3 align="center">Built with Euron Code</h3>
+<p align="center">This repository was built with <b><a href="https://euron.one/code-agent">Euron Code</a></b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
