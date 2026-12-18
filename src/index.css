@@ -1,10 +1,73 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #f0f9ff;
-  --color-brand-100: #e0f2fe;
-  --color-brand-400: #38bdf8;
-  --color-brand-500: #0ea5e9;
-  --color-brand-600: #0284c7;
-  --color-brand-700: #0369a1;
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+
+  --color-surface: #f6f7fb;
+  --color-card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(1100px 480px at 85% -10%, rgba(99, 102, 241, 0.08), transparent 60%),
+    radial-gradient(900px 420px at -10% 0%, rgba(14, 165, 233, 0.06), transparent 55%);
+  background-attachment: fixed;
+  color: #0f172a;
+  margin: 0;
+}
+
+input, select, textarea, button {
+  font-family: inherit;
+}
+
+/* Subtle premium scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7cbe0;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a5aac8;
+  background-clip: content-box;
+  border: 2px solid transparent;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* AI suggestion gradient border card */
+.ai-gradient-card {
+  position: relative;
+  border-radius: 1rem;
+  background:
+    linear-gradient(#fffaf0, #fffaf0) padding-box,
+    linear-gradient(120deg, #f59e0b, #6366f1 55%, #8b5cf6) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: 0 8px 24px -12px rgba(99, 102, 241, 0.35);
 }

@@ -106,24 +106,30 @@ export default function App() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <svg width="28" height="28" viewBox="0 0 32 32">
-              <rect width="32" height="32" rx="7" fill="#0ea5e9"/>
+      <header className="bg-white/75 backdrop-blur-xl border-b border-slate-200/70 sticky top-0 z-20 shadow-[0_1px_0_rgba(15,23,42,0.02),0_8px_24px_-20px_rgba(79,70,229,0.35)]">
+        <div className="max-w-6xl mx-auto px-4 py-3.5 flex items-center gap-4">
+          <div className="flex items-center gap-2.5">
+            <svg width="32" height="32" viewBox="0 0 32 32" className="drop-shadow-[0_4px_10px_rgba(99,102,241,0.35)]">
+              <defs>
+                <linearGradient id="lg-brand" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#6366f1"/>
+                  <stop offset="100%" stopColor="#4338ca"/>
+                </linearGradient>
+              </defs>
+              <rect width="32" height="32" rx="9" fill="url(#lg-brand)"/>
               <path d="M8 22c0-1 .3-1.9.8-2.7L10 17v-3a6 6 0 0 1 12 0v3l1.2 2.3c.5.8.8 1.7.8 2.7a1 1 0 0 1-1 1h-3.5a3.5 3.5 0 0 1-7 0H9a1 1 0 0 1-1-1z" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/>
             </svg>
-            <span className="font-bold text-brand-600">HelpDesk</span>
+            <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-brand-600 to-brand-800 bg-clip-text text-transparent">HelpDesk</span>
           </div>
-          <nav className="flex gap-1 ml-4">
+          <nav className="flex gap-1.5 ml-4">
             {(["tickets", "kb"] as const).map((v) => (
               <button
                 key={v}
                 onClick={() => { setView(v); if (v === "tickets") setSelectedTicket(null) }}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium ${
+                className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
                   view === v || (view === "detail" && v === "tickets")
-                    ? "bg-brand-50 text-brand-700"
-                    : "text-gray-600 hover:bg-gray-50"
+                    ? "bg-brand-50 text-brand-700 ring-1 ring-brand-200 shadow-sm"
+                    : "text-slate-500 hover:text-slate-800 hover:bg-white/70"
                 }`}
               >
                 {v === "tickets" ? "Tickets" : "Knowledge Base"}
@@ -131,23 +137,37 @@ export default function App() {
             ))}
             <button
               onClick={() => setView("new")}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium ${
-                view === "new" ? "bg-brand-50 text-brand-700" : "text-gray-600 hover:bg-gray-50"
+              className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                view === "new"
+                  ? "bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-md shadow-brand-500/25"
+                  : "text-slate-500 hover:text-brand-700 hover:bg-white/70"
               }`}
             >
               + New Ticket
             </button>
           </nav>
           {dashboard && (
-            <div className="ml-auto text-xs text-gray-500">
-              {dashboard.open_tickets} open · {dashboard.in_progress} in progress
+            <div className="ml-auto flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-100 rounded-full px-3 py-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+                {dashboard.open_tickets} open
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-100 rounded-full px-3 py-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                {dashboard.in_progress} in progress
+              </span>
             </div>
           )}
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-6">
-        {error && <div className="bg-red-50 text-red-600 text-sm px-4 py-2 rounded-lg mb-4">{error}</div>}
+      <main className="max-w-6xl mx-auto px-4 py-8">
+        {error && (
+          <div className="bg-red-50 border border-red-200 text-red-700 text-sm font-medium px-4 py-3 rounded-xl mb-5 flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+            {error}
+          </div>
+        )}
 
         {/* Dashboard */}
         {dashboard && (view === "tickets" || view === "detail") && <DashboardWidget data={dashboard} />}
@@ -156,34 +176,43 @@ export default function App() {
         {view === "tickets" && !selectedTicket && (
           <>
             {/* Filters */}
-            <div className="flex flex-wrap gap-2 mb-4">
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search tickets..."
-                className="border rounded-lg px-3 py-2 text-sm flex-1 min-w-[200px] focus:outline-none focus:ring-2 focus:ring-brand-400"
-              />
-              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="border rounded-lg px-3 py-2 text-sm">
+            <div className="bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl p-3 shadow-[0_8px_30px_-18px_rgba(79,70,229,0.25)] flex flex-wrap gap-2 mb-5">
+              <div className="relative flex-1 min-w-[220px]">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search tickets..."
+                  className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-300/60 focus:border-brand-400 focus:bg-white transition-all"
+                />
+              </div>
+              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-300/60 focus:border-brand-400 transition-all cursor-pointer">
                 {STATUS_FILTERS.map((s) => <option key={s} value={s}>{s || "All statuses"}</option>)}
               </select>
-              <select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)} className="border rounded-lg px-3 py-2 text-sm">
+              <select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)} className="bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-300/60 focus:border-brand-400 transition-all cursor-pointer">
                 {PRIORITY_FILTERS.map((p) => <option key={p} value={p}>{p || "All priorities"}</option>)}
               </select>
-              <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="border rounded-lg px-3 py-2 text-sm">
+              <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-300/60 focus:border-brand-400 transition-all cursor-pointer">
                 <option value="created_at">Newest first</option>
                 <option value="priority">By priority</option>
                 <option value="updated_at">Last updated</option>
               </select>
             </div>
 
-            {loading && <p className="text-sm text-gray-400">Loading...</p>}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {loading && <p className="text-sm text-slate-400 animate-pulse">Loading...</p>}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {tickets.map((t) => (
                 <TicketCard key={t.id} ticket={t} onClick={() => openTicket(t.id)} />
               ))}
             </div>
             {!loading && tickets.length === 0 && (
-              <p className="text-sm text-gray-400 mt-4">No tickets found.</p>
+              <div className="mt-6 border-2 border-dashed border-slate-200 rounded-2xl py-16 flex flex-col items-center text-center bg-white/50">
+                <div className="w-14 h-14 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center mb-3">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 4h16v12H8l-4 4z"/></svg>
+                </div>
+                <p className="font-semibold text-slate-700">No tickets found</p>
+                <p className="text-sm text-slate-400 mt-1">Try adjusting your search or filters.</p>
+              </div>
             )}
           </>
         )}
@@ -204,23 +233,26 @@ export default function App() {
         {/* New ticket form */}
         {view === "new" && (
           <div className="max-w-lg mx-auto">
-            <h2 className="text-lg font-bold mb-4">New Ticket</h2>
-            <div className="bg-white border border-gray-200 rounded-lg p-6 space-y-3">
+            <div className="mb-5">
+              <h2 className="text-xl font-extrabold tracking-tight text-slate-900">New Ticket</h2>
+              <p className="text-sm text-slate-500 mt-0.5">Create a support ticket for a customer.</p>
+            </div>
+            <div className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-4 shadow-[0_16px_40px_-24px_rgba(79,70,229,0.35)]">
               <div>
-                <label className="text-xs font-semibold text-gray-500">Subject</label>
-                <input value={newSubject} onChange={(e) => setNewSubject(e.target.value)} className="w-full mt-1 border rounded-lg px-3 py-2 text-sm" />
+                <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Subject</label>
+                <input value={newSubject} onChange={(e) => setNewSubject(e.target.value)} placeholder="Brief summary of the issue" className="w-full mt-1.5 bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-300/60 focus:border-brand-400 focus:bg-white transition-all" />
               </div>
               <div>
-                <label className="text-xs font-semibold text-gray-500">Customer name</label>
-                <input value={newCustomer} onChange={(e) => setNewCustomer(e.target.value)} className="w-full mt-1 border rounded-lg px-3 py-2 text-sm" />
+                <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Customer name</label>
+                <input value={newCustomer} onChange={(e) => setNewCustomer(e.target.value)} placeholder="Jane Doe" className="w-full mt-1.5 bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-300/60 focus:border-brand-400 focus:bg-white transition-all" />
               </div>
               <div>
-                <label className="text-xs font-semibold text-gray-500">Customer email</label>
-                <input value={newEmail} onChange={(e) => setNewEmail(e.target.value)} type="email" className="w-full mt-1 border rounded-lg px-3 py-2 text-sm" />
+                <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Customer email</label>
+                <input value={newEmail} onChange={(e) => setNewEmail(e.target.value)} type="email" placeholder="jane@example.com" className="w-full mt-1.5 bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-300/60 focus:border-brand-400 focus:bg-white transition-all" />
               </div>
               <div>
-                <label className="text-xs font-semibold text-gray-500">Priority</label>
-                <select value={newPriority} onChange={(e) => setNewPriority(e.target.value)} className="w-full mt-1 border rounded-lg px-3 py-2 text-sm">
+                <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Priority</label>
+                <select value={newPriority} onChange={(e) => setNewPriority(e.target.value)} className="w-full mt-1.5 bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-300/60 focus:border-brand-400 focus:bg-white transition-all cursor-pointer">
                   <option value="low">Low</option>
                   <option value="medium">Medium</option>
                   <option value="high">High</option>
@@ -230,7 +262,7 @@ export default function App() {
               <button
                 onClick={handleCreate}
                 disabled={creating || !newSubject.trim() || !newCustomer.trim() || !newEmail.trim()}
-                className="w-full py-2.5 bg-brand-500 text-white font-semibold rounded-lg hover:bg-brand-600 disabled:opacity-40"
+                className="w-full py-3 bg-gradient-to-r from-brand-500 to-brand-600 text-white font-semibold rounded-xl shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-40 disabled:hover:translate-y-0 transition-all duration-200"
               >
                 {creating ? "Creating..." : "Create ticket"}
               </button>
