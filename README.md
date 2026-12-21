@@ -152,6 +152,13 @@ over a typed fetch client.
 
 Full architecture document → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
+### Design decisions
+
+- **Offline AI suggestion engine** — the backend reads customer messages and returns grounded draft replies from a local knowledge base. No external API, no LLM call; the "AI" is a retrieval engine over KB articles with TF-IDF scoring. Sources are returned behind every suggestion.
+- **Application-factory pattern** — `create_app(database=...)` takes a `Database` object and stores it on app state. Routers open a session per handler directly from `request.app.state.db`. Each test builds an isolated app against its own temp SQLite file.
+- **Single React component** — view-state navigation (tickets, detail, KB, new ticket) over a typed fetch client. No React Router, no state management library; the URL mirrors the current view via `window.location.hash`.
+- **Demo data seeding** — the lifespan hook creates tables and seeds demo tickets, KB articles and customers only when the database is empty. Delete the SQLite file to reset.
+
 <h3 align="center">Built with Euron Code</h3>
 
 <p align="center">This repository was built with <b><a href="https://euron.one/code-agent">Euron Code</a></b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
