@@ -10,7 +10,7 @@
   <img alt="React 19 + Vite" src="https://img.shields.io/badge/React_19_%2B_Vite-61DAFB?style=flat&logo=react&logoColor=black">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white">
   <img alt="Python 3.12 + FastAPI" src="https://img.shields.io/badge/Python_3.12_%2B_FastAPI-009688?style=flat&logo=fastapi&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-40_passing-34d399?style=flat">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-45_passing-34d399?style=flat">
   <br>
   <a href="https://github.com/euron-sde-team/support-desk/stargazers"><img alt="Star this repo" src="https://img.shields.io/github/stars/euron-sde-team/support-desk?style=social&label=Star%20this%20repo"></a>
   <a href="https://github.com/euron-sde-team/support-desk/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/euron-sde-team/support-desk?style=flat&color=0891b2"></a>
@@ -129,7 +129,7 @@ values are pinned by SQLite `CheckConstraint`s as well as router validation.
 cd backend && .venv/bin/python -m pytest tests -q
 ```
 
-40 tests covering KB CRUD, ticket lifecycle, message threading, AI suggestions,
+45 tests covering KB CRUD, ticket lifecycle, message threading, AI suggestions,
 dashboard aggregates, edge cases (duplicate slugs, invalid status/priority,
 404s, auto-reopen on customer reply). Each test builds its own app via
 `create_app()` against a fresh temp SQLite file, so the suite is fully isolated
