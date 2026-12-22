@@ -21,6 +21,7 @@ def client():
     # seed runs via lifespan in create_app, but for TestClient we need to trigger it
     with TestClient(app) as c:
         yield c
+    app.state.db.engine.dispose()  # close the app's pooled connections before unlinking on Windows
     os.unlink(db_path)
 
 
@@ -140,6 +141,29 @@ class TestAgents:
         r2 = client.delete(f"/api/agents/{aid}")
         assert r2.status_code == 204
 
+    def test_delete_agent_with_tickets_and_messages(self, client):
+        # Seed agent 1 is assigned tickets and has written agent messages.
+        tickets_before = client.get("/api/tickets", params={"agent_id": 1}).json()
+        messages_before = client.get("/api/messages", params={"ticket_id": 1}).json()
+        assert tickets_before, "seed should assign tickets to agent 1"
+        assert any(m["agent_id"] == 1 for m in messages_before), "seed should have agent 1 messages"
+
+        r = client.delete("/api/agents/1")
+        assert r.status_code == 204
+        assert client.get("/api/agents/1").status_code == 404
+
+        # Tickets are kept and unassigned.
+        for t in tickets_before:
+            kept = client.get(f"/api/tickets/{t['id']}")
+            assert kept.status_code == 200
+            assert kept.json()["agent_id"] is None
+        assert client.get("/api/tickets", params={"agent_id": 1}).json() == []
+
+        # Messages are kept, with the deleted agent detached.
+        kept_messages = client.get("/api/messages", params={"ticket_id": 1}).json()
+        assert len(kept_messages) == len(messages_before)
+        assert all(m["agent_id"] != 1 for m in kept_messages)
+
 
 # ─── Tickets ────────────────────────────────────────────────────────────────
 
@@ -165,6 +189,22 @@ class TestTickets:
         assert r.status_code == 200
         for t in r.json():
             assert t["priority"] == "urgent"
+
+    def test_sort_by_priority(self, client):
+        r = client.get("/api/tickets", params={"sort": "priority"})
+        assert r.status_code == 200
+        rank = {"urgent": 0, "high": 1, "medium": 2, "low": 3}
+        priorities = [t["priority"] for t in r.json()]
+        assert priorities == sorted(priorities, key=rank.__getitem__)
+        assert priorities[0] == "urgent"
+
+    def test_sort_by_priority_newest_first_within_priority(self, client):
+        base = {"customer_name": "Sort User", "customer_email": "sort@example.com"}
+        first = client.post("/api/tickets", json={**base, "subject": "older", "priority": "high"}).json()
+        second = client.post("/api/tickets", json={**base, "subject": "newer", "priority": "high"}).json()
+        r = client.get("/api/tickets", params={"sort": "priority", "q": "sort@example.com"})
+        assert r.status_code == 200
+        assert [t["id"] for t in r.json()] == [second["id"], first["id"]]
 
     def test_get_ticket_detail(self, client):
         r = client.get("/api/tickets/1")
@@ -225,6 +265,19 @@ class TestTickets:
         r = client.put("/api/tickets/2", json={"agent_id": aid})
         assert r.status_code == 200
         assert r.json()["agent_id"] == aid
+
+    def test_assign_unknown_agent_404(self, client):
+        r = client.put("/api/tickets/1", json={"agent_id": 9999})
+        assert r.status_code == 404
+        assert r.json()["detail"] == "Agent not found"
+        # The ticket is unchanged.
+        assert client.get("/api/tickets/1").json()["agent_id"] == 1
+
+    def test_unassign_agent_with_null(self, client):
+        r = client.put("/api/tickets/1", json={"agent_id": None})
+        assert r.status_code == 200
+        assert r.json()["agent_id"] is None
+        assert r.json()["agent_name"] is None
 
 
 # ─── Messages ───────────────────────────────────────────────────────────────

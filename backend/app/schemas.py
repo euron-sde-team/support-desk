@@ -48,6 +48,22 @@ class KbArticleUpdate(BaseModel):
     tags: Optional[str] = None
     position: Optional[int] = None
 
+    # Every field is required when supplied: an explicit null must be
+    # rejected (422), not written into a non-nullable column (500).
+    @field_validator("title", "body", "tags")
+    @classmethod
+    def check_non_null_text(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            raise ValueError("must not be null")
+        return v
+
+    @field_validator("position")
+    @classmethod
+    def check_non_null_position(cls, v: Optional[int]) -> Optional[int]:
+        if v is None:
+            raise ValueError("must not be null")
+        return v
+
 
 # ─── Agents ─────────────────────────────────────────────────────────────────
 
@@ -111,6 +127,16 @@ class TicketUpdate(BaseModel):
     priority: Optional[str] = None
     tags: Optional[str] = None
     agent_id: Optional[int] = None
+
+    # An explicit null must be rejected (422) for every field except
+    # agent_id, where null is the supported way to unassign a ticket.
+    # Without this, null lands on a non-nullable column and 500s on commit.
+    @field_validator("subject", "status", "priority", "tags")
+    @classmethod
+    def check_non_null(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            raise ValueError("must not be null")
+        return v
 
     @field_validator("status")
     @classmethod

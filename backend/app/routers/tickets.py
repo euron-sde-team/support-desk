@@ -6,10 +6,10 @@ import datetime
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import func
+from sqlalchemy import case, func
 from sqlalchemy.orm import Session
 
-from ..models import Message, Ticket
+from ..models import Agent, Message, Ticket
 from ..schemas import DashboardOut, TicketDetail, TicketIn, TicketOut, TicketUpdate
 from .deps import get_db
 
@@ -61,8 +61,15 @@ def list_tickets(
         qs = qs.filter(Ticket.customer_email.ilike(f"%{customer_email}%"))
 
     if sort == "priority":
-        order_field = func.field(Ticket.priority, "urgent", "high", "medium", "low")
-        qs = qs.order_by(order_field)
+        # func.field() is MySQL-only; rank priorities portably instead.
+        priority_rank = case(
+            (Ticket.priority == "urgent", 0),
+            (Ticket.priority == "high", 1),
+            (Ticket.priority == "medium", 2),
+            (Ticket.priority == "low", 3),
+            else_=4,
+        )
+        qs = qs.order_by(priority_rank, Ticket.created_at.desc(), Ticket.id.desc())
     elif sort == "updated_at":
         qs = qs.order_by(Ticket.updated_at.desc())
     else:
@@ -119,7 +126,13 @@ def update_ticket(ticket_id: int, body: TicketUpdate, db: Session = Depends(get_
     t = db.get(Ticket, ticket_id)
     if not t:
         raise HTTPException(404, "Ticket not found")
-    for key, val in body.model_dump(exclude_unset=True).items():
+    updates = body.model_dump(exclude_unset=True)
+    # Validate a non-null agent_id before mutating, mirroring messages.py;
+    # null is allowed and unassigns the ticket.
+    if "agent_id" in updates and updates["agent_id"] is not None:
+        if not db.get(Agent, updates["agent_id"]):
+            raise HTTPException(404, "Agent not found")
+    for key, val in updates.items():
         setattr(t, key, val)
     db.commit()
     db.refresh(t)
